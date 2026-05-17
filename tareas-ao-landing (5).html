@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAREAS AΩ — Plantillas BIM & Servicios Académicos Profesionales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ============================================================
+   TAREAS AΩ  —  TEMA BLANCO PROFESIONAL 2026
+   Paleta: Blanco · Azul marino · Cyan · Naranja
+============================================================ */
+:root {
+  --bg:          #FFFFFF;
+  --bg2:         #F5F8FC;
+  --bg3:         #EBF1FA;
+  --dark:        #0B1A2E;
+  --dark2:       #162440;
+  --cyan:        #0A8FBF;
+  --cyan-lt:     #12AADD;
+  --cyan-pale:   rgba(10,143,191,0.09);
+  --orange:      #D95118;
+  --orange-lt:   #F06030;
+  --orange-pale: rgba(217,81,24,0.08);
+  --green:       #0F9B6A;
+  --green-pale:  rgba(15,155,106,0.09);
+  --text:        #0B1A2E;
+  --text2:       #2A3F58;
+  --muted:       #6B80A0;
+  --muted2:      #9AAAC0;
+  --border:      rgba(11,26,46,0.09);
+  --border-c:    rgba(10,143,191,0.18);
+  --shadow-sm:   0 2px 12px rgba(11,26,46,0.07);
+  --shadow-md:   0 8px 32px rgba(11,26,46,0.10);
+  --shadow-lg:   0 20px 60px rgba(11,26,46,0.12);
+  --r:  14px;
+  --r2: 22px;
+  --r3: 30px;
+}
+
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; overflow-x:hidden; }
+body { background:var(--bg); color:var(--text); font-family:'DM Sans',sans-serif; line-height:1.65; overflow-x:hidden; }
+a { text-decoration:none; color:inherit; }
+
+/* ---- Tipografía utilitaria ---- */
+.wrap { max-width:1300px; margin:0 auto; padding:0 32px; }
+section { position:relative; z-index:2; }
+.sec-head { text-align:center; }
+.sec-head .pill { margin-bottom:16px; }
+
+/* Pill / etiqueta */
+.pill {
+  display:inline-flex; align-items:center; gap:7px;
+  background:var(--cyan-pale); border:1px solid var(--border-c);
+  color:var(--cyan); font-family:'Rajdhani',sans-serif; font-weight:700;
+  letter-spacing:2px; text-transform:uppercase; padding:5px 16px;
+  border-radius:99px; font-size:.74rem;
+}
+.pill.orange { background:var(--orange-pale); border-color:rgba(217,81,24,.18); color:var(--orange); }
+.pill.green  { background:var(--green-pale);  border-color:rgba(15,155,106,.18); color:var(--green); }
+
+.sec-title {
+  font-family:'Rajdhani',sans-serif;
+  font-size:clamp(1.9rem,4vw,3.4rem);
+  font-weight:700; line-height:1.06; letter-spacing:-.5px; color:var(--dark);
+}
+.sec-sub { font-size:.98rem; color:var(--muted); max-width:620px; margin:0 auto; }
+
+/* ============================================================
+   CANVAS FONDO — grid técnico muy sutil
+============================================================ */
+#bim-canvas {
+  position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.28;
+}
+
+/* ============================================================
+   NAVBAR
+============================================================ */
+nav {
+  position:fixed; top:0; width:100%; z-index:1000;
+  background:rgba(255,255,255,0.94); backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+  padding:12px 0; transition:box-shadow .3s;
+  box-shadow:var(--shadow-sm);
+}
+.nav-inner { display:flex; justify-content:space-between; align-items:center; }
+.nav-logo  { display:flex; align-items:center; gap:12px; }
+.nav-logo img {
+  width:40px; height:40px; border-radius:50%; object-fit:cover;
+  border:2px solid var(--cyan); box-shadow:0 0 10px rgba(10,143,191,.2);
+}
+.nav-brand  { font-family:'Rajdhani',sans-serif; font-weight:700; font-size:1.1rem; letter-spacing:1px; color:var(--dark); }
+.nav-brand span { color:var(--cyan); }
+.nav-sub    { font-family:'Space Mono',monospace; font-size:.52rem; color:var(--muted); letter-spacing:2px; margin-top:2px; }
+.nav-links  { display:flex; gap:26px; align-items:center; }
+.nav-links a { font-family:'Rajdhani',sans-serif; font-weight:600; font-size:.86rem; letter-spacing:1px; text-transform:uppercase; color:var(--muted); transition:.2s; }
+.nav-links a:hover { color:var(--cyan); }
+.btn-nav {
+  font-family:'Rajdhani',sans-serif; font-weight:700; font-size:.84rem;
+  letter-spacing:1.5px; text-transform:uppercase;
+  padding:10px 22px; border-radius:10px;
+  background:linear-gradient(135deg,var(--orange-lt),var(--orange));
+  color:white; border:none; cursor:pointer;
+  box-shadow:0 4px 16px rgba(217,81,24,.3); transition:all .3s;
+}
+.btn-nav:hover { transform:translateY(-1px); box-shadow:0 8px 24px rgba(217,81,24,.35); }
+
+/* ============================================================
+   HERO
+============================================================ */
+.hero {
+  min-height:100vh; display:flex; align-items:center;
+  padding:118px 0 70px; position:relative; overflow:hidden;
+  background:linear-gradient(155deg,#FFFFFF 50%,#EDF3FC 100%);
+}
+.hero::before {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse 55% 65% at 5% 55%, rgba(10,143,191,.05) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 55% at 95% 15%, rgba(217,81,24,.04) 0%, transparent 70%);
+}
+/* Círculos decorativos */
+.deco { position:absolute; border-radius:50%; pointer-events:none; }
+.deco-1 { width:380px; height:380px; border:1px solid rgba(10,143,191,.07); top:10%; right:2%; animation:decoR 35s linear infinite; }
+.deco-2 { width:240px; height:240px; border:1px solid rgba(10,143,191,.1);  top:22%; right:7%; animation:decoR 22s linear infinite reverse; }
+.deco-3 { width:160px; height:160px; border:1px solid rgba(217,81,24,.07);  bottom:8%; left:1%; animation:decoR 28s linear infinite; }
+@keyframes decoR { to { transform:rotate(360deg); } }
+
+.hero-grid { display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center; }
+
+/* -- Izquierda -- */
+.hero-left { position:relative; z-index:5; }
+
+.exp-badge {
+  display:inline-flex; align-items:center; gap:14px;
+  background:white; border:1px solid var(--border-c);
+  border-radius:14px; padding:12px 18px; margin-bottom:22px;
+  box-shadow:var(--shadow-sm);
+}
+.exp-num  { font-family:'Rajdhani',sans-serif; font-size:2.2rem; font-weight:700; color:var(--cyan); line-height:1; }
+.exp-text { font-size:.78rem; color:var(--muted); line-height:1.4; }
+.exp-text strong { display:block; color:var(--dark); font-size:.86rem; font-weight:700; }
+
+.hero-eyebrow { margin-bottom:16px; }
+.hero-h1 {
+  font-family:'Rajdhani',sans-serif; font-weight:700;
+  font-size:clamp(2.6rem,5vw,4.8rem); line-height:1.0; letter-spacing:-1px;
+  margin-bottom:18px;
+}
+.hero-h1 .l1 { display:block; color:var(--dark); }
+.hero-h1 .l2 { display:block; color:var(--cyan); }
+.hero-h1 .l3 { display:block; color:var(--orange); }
+.hero-desc { font-size:1.02rem; color:var(--muted); margin-bottom:30px; max-width:470px; line-height:1.8; }
+
+.hero-ctas { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:28px; }
+
+.btn-primary {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:15px 30px; border-radius:12px; border:none;
+  background:linear-gradient(135deg,var(--orange-lt),var(--orange));
+  color:white; font-family:'Rajdhani',sans-serif; font-weight:700;
+  font-size:.98rem; letter-spacing:1.5px; text-transform:uppercase;
+  cursor:pointer; box-shadow:0 6px 22px rgba(217,81,24,.32);
+  transition:all .3s; animation:btnP 3s ease-in-out infinite;
+}
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 12px 36px rgba(217,81,24,.4); }
+@keyframes btnP { 0%,100%{box-shadow:0 6px 22px rgba(217,81,24,.32);} 50%{box-shadow:0 6px 38px rgba(217,81,24,.5);} }
+
+.btn-secondary {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:15px 24px; border-radius:12px; border:1.5px solid var(--border-c);
+  background:white; color:var(--cyan); font-family:'Rajdhani',sans-serif;
+  font-weight:700; font-size:.95rem; letter-spacing:1.5px; text-transform:uppercase;
+  cursor:pointer; box-shadow:var(--shadow-sm); transition:all .3s;
+}
+.btn-secondary:hover { background:var(--cyan-pale); transform:translateY(-2px); box-shadow:var(--shadow-md); }
+
+.hero-trust { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.trust-stars { color:#F59E0B; font-size:.9rem; }
+.trust-text  { font-size:.78rem; color:var(--muted); }
+
+/* -- Derecha: VIDEO CON EFECTO CHROMA CSS -- */
+.hero-right { position:relative; z-index:5; }
+
+.video-col { display:flex; flex-direction:column; align-items:center; gap:20px; }
+
+.video-stage {
+  position:relative;
+  width:280px;
+  aspect-ratio:9/16;
+  max-height:480px;
+  /* clip-path recorta los lados donde se ve más verde */
+  clip-path: inset(2% 8% 4% 8% round 18px);
+  overflow:hidden;
+}
+
+/* Iframe con filtro SVG que elimina el verde */
+.video-stage iframe {
+  position:absolute;
+  /* Escalar ligeramente para compensar el clip de los bordes */
+  inset: -2% -10%;
+  width:120%;
+  height:108%;
+  border:none;
+  display:block;
+  /* SVG filter: hace transparentes los píxeles verdes puros */
+  filter: url(#chroma-green);
+  /* mix-blend-mode multiply sobre fondo blanco: el verde × blanco = verde,
+     pero combinado con el SVG filter el verde ya es transparente */
+}
+
+/*
+  Máscara blanca: capas de gradiente que cubren los bordes verdes residuales.
+  Con clip-path ya se cortaron los lados, estas capas cubren arriba/abajo.
+*/
+.chroma-mask {
+  position:absolute; inset:0; z-index:2; pointer-events:none;
+  background:
+    /* Tapa verde en la parte superior */
+    linear-gradient(to bottom,
+      #ffffff 0%,
+      #ffffff 6%,
+      rgba(255,255,255,0.7) 14%,
+      transparent 24%
+    ),
+    /* Tapa verde en la parte inferior / pies */
+    linear-gradient(to top,
+      #ffffff 0%,
+      #ffffff 8%,
+      rgba(255,255,255,0.8) 18%,
+      transparent 30%
+    ),
+    /* Viñeta lateral izquierda residual */
+    linear-gradient(to right,
+      rgba(255,255,255,0.9) 0%,
+      transparent 18%
+    ),
+    /* Viñeta lateral derecha residual */
+    linear-gradient(to left,
+      rgba(255,255,255,0.9) 0%,
+      transparent 18%
+    );
+}
+
+/* ---- Badges debajo del video ---- */
+.video-badges { display:flex; flex-direction:column; gap:10px; width:100%; max-width:280px; }
+
+.v-badge {
+  display:flex; align-items:center; gap:11px;
+  background:white; border:1px solid var(--border);
+  border-radius:12px; padding:11px 16px;
+  box-shadow:var(--shadow-sm); transition:all .3s;
+  animation:badgeSlide .8s ease-out both;
+}
+.v-badge:nth-child(1){animation-delay:.1s;}
+.v-badge:nth-child(2){animation-delay:.25s;}
+.v-badge:nth-child(3){animation-delay:.4s;}
+@keyframes badgeSlide{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+.v-badge:hover { border-color:var(--border-c); box-shadow:var(--shadow-md); transform:translateX(-3px); }
+
+.v-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+.dot-g { background:var(--green); box-shadow:0 0 6px rgba(15,155,106,.5); animation:dotP 1.5s infinite; }
+.dot-o { background:var(--orange); box-shadow:0 0 6px rgba(217,81,24,.4); }
+.dot-c { background:var(--cyan); box-shadow:0 0 6px rgba(10,143,191,.4); }
+@keyframes dotP{0%,100%{opacity:1}50%{opacity:.3}}
+
+.v-badge-info { flex:1; min-width:0; }
+.v-badge-lbl  { font-size:.68rem; color:var(--muted); font-family:'Rajdhani',sans-serif; letter-spacing:1px; text-transform:uppercase; }
+.v-badge-val  { font-family:'Rajdhani',sans-serif; font-weight:700; font-size:.92rem; color:var(--dark); }
+.v-badge-ico  { font-size:.88rem; flex-shrink:0; }
+
+/* ============================================================
+   TICKER
+============================================================ */
+.logos-strip {
+  padding:18px 0; overflow:hidden;
+  border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+  background:var(--bg2);
+}
+.ticker-track { display:flex; animation:ticker 30s linear infinite; width:max-content; }
+.ticker-track:hover { animation-play-state:paused; }
+.ticker-item {
+  display:flex; align-items:center; gap:8px; padding:0 30px;
+  font-family:'Rajdhani',sans-serif; font-weight:700; font-size:.92rem;
+  color:var(--muted); letter-spacing:1px; white-space:nowrap; transition:color .3s;
+}
+.ticker-item:hover { color:var(--cyan); }
+.ticker-sep { color:rgba(10,143,191,.2); font-size:1.2rem; align-self:center; }
+@keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+/* ============================================================
+   STATS
+============================================================ */
+.stats { padding:80px 0; background:var(--bg); }
+.stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+.stat-card {
+  background:white; border:1px solid var(--border); border-radius:var(--r2);
+  padding:34px 20px; text-align:center; position:relative; overflow:hidden;
+  transition:all .4s; box-shadow:var(--shadow-sm);
+}
+.stat-card:hover { border-color:var(--border-c); transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+.stat-card::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg,var(--cyan),var(--cyan-lt));
+  transform:scaleX(0); transform-origin:left; transition:.4s;
+}
+.stat-card:hover::after { transform:scaleX(1); }
+.stat-num {
+  font-family:'Rajdhani',sans-serif; font-size:3.2rem; font-weight:700;
+  line-height:1; color:var(--cyan); margin-bottom:6px; display:block;
+}
+.stat-num.org { color:var(--orange); }
+.stat-num.grn { color:var(--green); }
+.stat-label {
+  font-family:'Rajdhani',sans-serif; font-weight:600; letter-spacing:2px;
+  text-transform:uppercase; font-size:.7rem; color:var(--muted);
+}
+
+/* ============================================================
+   QUÉ INCLUYE
+============================================================ */
+.includes { padding:80px 0; background:var(--bg2); }
+.includes-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:48px; }
+.inc-card {
+  background:white; border:1px solid var(--border); border-radius:var(--r2);
+  padding:30px 22px; transition:all .4s; box-shadow:var(--shadow-sm);
+}
+.inc-card:hover { border-color:var(--border-c); transform:translateY(-5px); box-shadow:var(--shadow-lg); }
+.inc-icon {
+  width:46px; height:46px; border-radius:13px; display:flex;
+  align-items:center; justify-content:center; font-size:1.2rem;
+  margin-bottom:14px;
+  background:var(--ic-bg,var(--cyan-pale)); color:var(--ic-clr,var(--cyan));
+}
+.inc-card h3 { font-family:'Rajdhani',sans-serif; font-size:1.15rem; font-weight:700; margin-bottom:7px; color:var(--dark); }
+.inc-card p  { font-size:.86rem; color:var(--muted); line-height:1.7; }
+
+/* ============================================================
+   SERVICIOS ACADÉMICOS
+============================================================ */
+.academic { padding:80px 0; background:var(--bg); }
+.acad-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:15px; margin-top:48px; }
+.acad-card {
+  background:white; border:1px solid var(--border); border-radius:var(--r2);
+  padding:26px 18px; position:relative; overflow:hidden;
+  transition:all .4s; box-shadow:var(--shadow-sm);
+}
+.acad-card:hover { border-color:var(--border-c); transform:translateY(-5px); box-shadow:var(--shadow-lg); }
+.acad-card::before {
+  content:''; position:absolute; top:-30px; right:-30px;
+  width:90px; height:90px; border-radius:50%;
+  background:var(--ac-glow,var(--cyan-pale)); pointer-events:none;
+}
+.acad-pill-badge {
+  position:absolute; top:10px; right:10px;
+  background:var(--cyan-pale); border:1px solid var(--border-c);
+  border-radius:99px; padding:2px 8px;
+  font-size:.62rem; font-family:'Rajdhani',sans-serif; font-weight:700;
+  color:var(--cyan); letter-spacing:1px; text-transform:uppercase;
+}
+.acad-icon {
+  width:44px; height:44px; border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.15rem; margin-bottom:12px;
+}
+.acad-card h3 { font-family:'Rajdhani',sans-serif; font-size:1.05rem; font-weight:700; color:var(--dark); margin-bottom:5px; }
+.acad-card p  { font-size:.82rem; color:var(--muted); line-height:1.65; }
+.acad-cta-btn {
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  width:100%; margin-top:12px; padding:9px 14px; border-radius:9px;
+  background:var(--orange); color:white; border:none;
+  font-family:'Rajdhani',sans-serif; font-weight:700;
+  font-size:.84rem; letter-spacing:1px; text-transform:uppercase;
+  cursor:pointer; transition:all .3s; box-shadow:0 4px 14px rgba(217,81,24,.25);
+}
+.acad-cta-btn:hover { transform:translateY(-1px); box-shadow:0 8px 20px rgba(217,81,24,.35); }
+
+/* Banda experiencia */
+.exp-band {
+  margin-top:48px;
+  background:linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%);
+  border-radius:var(--r2); padding:40px 48px;
+  display:flex; align-items:center; gap:40px; flex-wrap:wrap;
+  justify-content:space-between; box-shadow:var(--shadow-lg);
+}
+.exp-band-num {
+  font-family:'Rajdhani',sans-serif; font-size:5rem; font-weight:700;
+  color:var(--cyan-lt); line-height:1; flex-shrink:0;
+}
+.exp-band-text h3 { font-family:'Rajdhani',sans-serif; font-size:1.5rem; font-weight:700; color:white; margin-bottom:5px; }
+.exp-band-text p  { font-size:.88rem; color:rgba(255,255,255,.5); max-width:420px; }
+.exp-pills { display:flex; gap:10px; flex-wrap:wrap; }
+.exp-pill {
+  display:flex; align-items:center; gap:7px;
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1);
+  border-radius:99px; padding:6px 14px;
+  font-family:'Rajdhani',sans-serif; font-weight:700; font-size:.76rem;
+  color:rgba(255,255,255,.8); white-space:nowrap;
+}
+.exp-pill i { color:var(--cyan-lt); }
+
+/* ============================================================
+   PRECIOS
+============================================================ */
+.pricing { padding:80px 0; background:var(--bg2); }
+
+/* Pack supremo destacado arriba */
+.pricing-featured-row { margin-top:48px; margin-bottom:28px; }
+.price-card-supremo {
+  background:var(--dark); border:2px solid rgba(18,170,221,.3);
+  border-radius:var(--r2); padding:36px 40px;
+  position:relative; overflow:hidden;
+  box-shadow:0 0 50px rgba(10,143,191,.1), var(--shadow-lg);
+  display:grid; grid-template-columns:1fr auto; gap:40px; align-items:center;
+}
+.price-card-supremo .price-glow {
+  position:absolute; top:-80px; right:20%; width:300px; height:220px;
+  background:radial-gradient(circle,rgba(18,170,221,.14) 0%,transparent 70%);
+  pointer-events:none;
+}
+.price-card-supremo .price-top-badge {
+  position:absolute; top:0; left:50%; transform:translateX(-50%);
+  background:linear-gradient(90deg,var(--orange-lt),var(--orange));
+  color:white; font-family:'Rajdhani',sans-serif; font-weight:700;
+  letter-spacing:2px; font-size:.68rem; padding:5px 20px;
+  border-radius:0 0 11px 11px;
+}
+.sup-left {}
+.sup-tag  { font-family:'Rajdhani',sans-serif; font-size:.82rem; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,.4); margin-bottom:6px; }
+.sup-name { font-family:'Rajdhani',sans-serif; font-size:2rem; font-weight:700; color:white; margin-bottom:4px; }
+.sup-desc { font-size:.88rem; color:rgba(255,255,255,.5); margin-bottom:18px; max-width:540px; }
+.sup-features { display:flex; flex-wrap:wrap; gap:8px; }
+.sup-feat-pill {
+  display:inline-flex; align-items:center; gap:6px;
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1);
+  border-radius:99px; padding:5px 12px;
+  font-size:.78rem; color:rgba(255,255,255,.8);
+  font-family:'Rajdhani',sans-serif; font-weight:600;
+}
+.sup-feat-pill i { color:var(--cyan-lt); font-size:.72rem; }
+.sup-right { text-align:center; flex-shrink:0; }
+.sup-old  { font-size:1rem; color:rgba(255,255,255,.35); text-decoration:line-through; margin-bottom:4px; }
+.sup-price { font-family:'Rajdhani',sans-serif; font-size:4rem; font-weight:700; color:var(--orange-lt); line-height:1; }
+.sup-price sup { font-size:1.5rem; vertical-align:top; margin-top:12px; display:inline-block; }
+.sup-save {
+  display:inline-block; background:rgba(15,155,106,.15); color:#4CD9A0;
+  border:1px solid rgba(15,155,106,.25); border-radius:99px;
+  font-family:'Rajdhani',sans-serif; font-weight:700;
+  font-size:.74rem; letter-spacing:1px; padding:4px 12px; margin:8px 0 16px;
+}
+.sup-btn {
+  width:100%; padding:14px 20px; border-radius:12px; border:none;
+  background:linear-gradient(135deg,var(--orange-lt),var(--orange));
+  color:white; font-family:'Rajdhani',sans-serif; font-weight:700;
+  font-size:1rem; letter-spacing:1.5px; text-transform:uppercase;
+  cursor:pointer; display:flex; align-items:center; justify-content:center;
+  gap:8px; box-shadow:0 6px 22px rgba(217,81,24,.4); transition:all .3s;
+  animation:btnP 3s ease-in-out infinite; white-space:nowrap;
+}
+.sup-btn:hover { transform:translateY(-2px); box-shadow:0 12px 36px rgba(217,81,24,.5); }
+
+/* Grid de productos individuales */
+.pricing-sub-title {
+  font-family:'Rajdhani',sans-serif; font-size:1.1rem; font-weight:700;
+  color:var(--muted); letter-spacing:2px; text-transform:uppercase;
+  margin-bottom:18px; display:flex; align-items:center; gap:10px;
+}
+.pricing-sub-title::after { content:''; flex:1; height:1px; background:var(--border); }
+.pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; align-items:start; }
+
+/* Badge de descuento en tarjeta */
+.disc-badge {
+  position:absolute; top:14px; right:14px;
+  background:var(--orange-pale); color:var(--orange);
+  border:1px solid rgba(217,81,24,.2); border-radius:99px;
+  font-family:'Rajdhani',sans-serif; font-weight:700;
+  font-size:.72rem; padding:3px 9px; letter-spacing:1px;
+}
+.price-card {
+  background:white; border:1px solid var(--border); border-radius:var(--r2);
+  padding:38px 30px; position:relative; overflow:hidden;
+  transition:all .4s; box-shadow:var(--shadow-sm);
+}
+.price-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); }
+.price-card.feat {
+  background:var(--dark); border:2px solid rgba(18,170,221,.35);
+  box-shadow:0 0 50px rgba(10,143,191,.12), var(--shadow-lg);
+  transform:scale(1.03);
+}
+.price-card.feat:hover { transform:scale(1.03) translateY(-6px); }
+.price-glow {
+  position:absolute; top:-70px; left:50%; transform:translateX(-50%);
+  width:260px; height:180px;
+  background:radial-gradient(circle,rgba(18,170,221,.15) 0%,transparent 70%);
+  pointer-events:none;
+}
+.price-top-badge {
+  position:absolute; top:-1px; left:50%; transform:translateX(-50%);
+  background:linear-gradient(90deg,var(--orange-lt),var(--orange));
+  color:white; font-family:'Rajdhani',sans-serif; font-weight:700;
+  letter-spacing:2px; font-size:.68rem; padding:5px 16px;
+  border-radius:0 0 11px 11px;
+}
+.price-tier { font-family:'Rajdhani',sans-serif; font-size:.85rem; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:7px; }
+.price-card.feat .price-tier { color:rgba(255,255,255,.45); }
+.price-name { font-family:'Rajdhani',sans-serif; font-size:1.55rem; font-weight:700; margin-bottom:18px; color:var(--dark); }
+.price-card.feat .price-name { color:white; }
+.price-amt  { margin-bottom:24px; }
+.price-old  { font-size:.9rem; color:var(--muted); text-decoration:line-through; margin-bottom:2px; }
+.price-new  { font-family:'Rajdhani',sans-serif; font-size:3.2rem; font-weight:700; line-height:1; color:var(--dark); }
+.price-card.feat .price-new { color:var(--orange-lt); }
+.price-new sup { font-size:1.1rem; vertical-align:top; margin-top:8px; display:inline-block; }
+.price-list { list-style:none; margin-bottom:28px; display:flex; flex-direction:column; gap:9px; }
+.price-list li { display:flex; align-items:flex-start; gap:8px; font-size:.86rem; color:var(--text2); }
+.price-card.feat .price-list li { color:rgba(255,255,255,.72); }
+.price-list li .ok { color:var(--green); flex-shrink:0; margin-top:2px; }
+.price-list li .no { color:var(--muted2); flex-shrink:0; margin-top:2px; }
+.price-list li.dim { color:var(--muted); }
+
+/* Botones de precio */
+.btn-price {
+  width:100%; padding:15px 18px; border-radius:11px; border:none;
+  font-family:'Rajdhani',sans-serif; font-weight:700; font-size:.96rem;
+  letter-spacing:1.5px; text-transform:uppercase;
+  cursor:pointer; display:flex; align-items:center; justify-content:center;
+  gap:8px; transition:all .3s;
+}
+.btn-price.sec  { background:var(--cyan-pale); color:var(--cyan); border:1.5px solid var(--border-c); }
+.btn-price.sec:hover  { background:rgba(10,143,191,.16); box-shadow:0 6px 20px rgba(10,143,191,.2); transform:translateY(-2px); }
+.btn-price.prim { background:linear-gradient(135deg,var(--orange-lt),var(--orange)); color:white; box-shadow:0 6px 22px rgba(217,81,24,.3); animation:btnP 3s ease-in-out infinite; }
+.btn-price.prim:hover { box-shadow:0 12px 36px rgba(217,81,24,.45); transform:translateY(-2px); }
+.btn-price.out  { background:transparent; color:white; border:1.5px solid rgba(255,255,255,.2); }
+.btn-price.out:hover  { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.4); }
+
+/* ============================================================
+   TABLA COMPARATIVA
+============================================================ */
+.comparison { padding:80px 0; background:var(--bg); }
+.comp-wrap  { overflow-x:auto; margin-top:48px; }
+.comp-table { width:100%; border-collapse:separate; border-spacing:0; min-width:620px; }
+.comp-table th, .comp-table td { padding:13px 18px; border-bottom:1px solid var(--border); }
+.comp-table thead th {
+  font-family:'Rajdhani',sans-serif; font-weight:700; letter-spacing:1.5px;
+  text-transform:uppercase; font-size:.7rem; color:var(--muted);
+  padding-bottom:14px; text-align:center;
+}
+.comp-table thead th:first-child { text-align:left; }
+.comp-table td { font-size:.86rem; text-align:center; }
+.comp-table td:first-child { text-align:left; color:var(--text2); font-weight:500; }
+.comp-table tbody tr:hover td { background:rgba(10,143,191,.02); }
+.comp-table .comp-highlight td { background:rgba(10,143,191,.025) !important; }
+.col-feat { background:rgba(11,26,46,.025); border-left:1px solid rgba(10,143,191,.12); border-right:1px solid rgba(10,143,191,.12); }
+.th-feat   { color:var(--orange) !important; }
+.comp-check { color:var(--green); }
+.comp-cross { color:var(--muted2); font-size:.8rem; }
+.th-price   { font-size:.78rem; color:var(--muted); font-weight:400; }
+
+/* ============================================================
+   CTA CON PERSONAJE ANIMADO
+============================================================ */
+.cta-sec { padding:90px 0; background:var(--bg2); }
+.cta-inner { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+
+/* Personaje */
+.char-box {
+  background:white; border:1px solid var(--border); border-radius:var(--r3);
+  padding:36px 28px 28px; text-align:center; position:relative;
+  overflow:hidden; box-shadow:var(--shadow-md);
+}
+.char-box::before {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 0%, rgba(10,143,191,.04) 0%, transparent 60%);
+}
+.char-svg-el {
+  width:200px; height:auto; margin:0 auto 16px; display:block;
+  filter:drop-shadow(0 8px 20px rgba(10,143,191,.14));
+  animation:charF 3s ease-in-out infinite;
+}
+@keyframes charF{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+
+.char-bubble {
+  position:absolute; top:16px; left:16px;
+  background:var(--dark); border-radius:14px 14px 14px 4px;
+  padding:10px 14px; max-width:148px;
+  box-shadow:0 6px 18px rgba(11,26,46,.18);
+  animation:bblP 3s ease-in-out infinite;
+}
+@keyframes bblP{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+.char-bubble p { font-family:'Rajdhani',sans-serif; font-weight:700; font-size:.8rem; color:white; line-height:1.3; }
+.char-bubble span { color:var(--orange-lt); }
+.bubble-tail { position:absolute; left:12px; bottom:-7px; width:0; height:0; border-left:8px solid transparent; border-right:4px solid transparent; border-top:7px solid var(--dark); }
+
+.char-hint {
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  font-family:'Rajdhani',sans-serif; font-weight:700; font-size:.8rem;
+  color:var(--cyan); letter-spacing:1px; text-transform:uppercase;
+  animation:hintP 2s ease-in-out infinite;
+}
+@keyframes hintP{0%,100%{opacity:.65}50%{opacity:1}}
+.char-hint i { animation:arrB 1s ease-in-out infinite; }
+@keyframes arrB{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+
+/* CTA derecha */
+.cta-right {}
+.cta-h2   { font-family:'Rajdhani',sans-serif; font-size:clamp(1.8rem,3.5vw,3rem); font-weight:700; line-height:1.06; margin-bottom:14px; color:var(--dark); }
+.cta-h2 .acc { color:var(--orange); }
+.cta-sub  { font-size:.96rem; color:var(--muted); margin-bottom:26px; line-height:1.8; }
+
+.cta-price-box {
+  background:white; border:1.5px solid var(--border); border-radius:var(--r2);
+  padding:26px 28px; margin-bottom:18px; box-shadow:var(--shadow-sm);
+}
+.cta-from { font-size:.68rem; color:var(--muted); letter-spacing:2px; text-transform:uppercase; margin-bottom:2px; }
+.cta-old  { font-size:.88rem; color:var(--muted); text-decoration:line-through; }
+.cta-amt  { font-family:'Rajdhani',sans-serif; font-size:4.2rem; font-weight:700; color:var(--dark); line-height:1; }
+.cta-amt sup { font-size:1.6rem; vertical-align:top; margin-top:10px; display:inline-block; }
+.cta-save {
+  display:inline-block; background:var(--green-pale); color:var(--green);
+  border:1px solid rgba(15,155,106,.2); border-radius:99px;
+  font-family:'Rajdhani',sans-serif; font-weight:700; font-size:.76rem;
+  letter-spacing:1px; padding:4px 12px; margin-top:7px;
+}
+
+.cta-big-btn {
+  width:100%; padding:18px 24px; border-radius:14px; border:none;
+  background:linear-gradient(135deg,var(--orange-lt),var(--orange));
+  color:white; font-family:'Rajdhani',sans-serif; font-weight:700;
+  font-size:1.15rem; letter-spacing:2px; text-transform:uppercase;
+  cursor:pointer; display:flex; align-items:center; justify-content:center;
+  gap:10px; box-shadow:0 10px 36px rgba(217,81,24,.35);
+  transition:all .4s; margin-top:14px;
+  animation:bigBtnP 3s ease-in-out infinite;
+}
+.cta-big-btn:hover { transform:translateY(-3px) scale(1.01); box-shadow:0 18px 55px rgba(217,81,24,.5); }
+@keyframes bigBtnP{0%,100%{box-shadow:0 10px 36px rgba(217,81,24,.35);}50%{box-shadow:0 10px 55px rgba(217,81,24,.5);}}
+
+.cta-trust { display:flex; align-items:center; gap:14px; margin-top:14px; flex-wrap:wrap; }
+.cta-trust-item { display:flex; align-items:center; gap:5px; font-size:.76rem; color:var(--muted); }
+.cta-trust-item i { color:var(--green); }
+
+/* ============================================================
+   TESTIMONIOS
+============================================================ */
+.testimonials { padding:80px 0; background:var(--bg); }
+.test-grid    { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:48px; }
+.test-card {
+  background:white; border:1px solid var(--border); border-radius:var(--r2);
+  padding:28px 22px; transition:all .3s; box-shadow:var(--shadow-sm);
+}
+.test-card:hover { transform:translateY(-4px); border-color:var(--border-c); box-shadow:var(--shadow-lg); }
+.test-quote { font-size:1.8rem; line-height:.7; color:var(--cyan); opacity:.25; margin-bottom:8px; font-family:'Rajdhani',sans-serif; }
+.test-text  { font-size:.88rem; color:var(--text2); line-height:1.75; margin-bottom:18px; font-style:italic; }
+.test-author { display:flex; align-items:center; gap:10px; }
+.test-av { width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Rajdhani',sans-serif; font-weight:700; font-size:.9rem; flex-shrink:0; background:var(--bg2); border:1px solid var(--border); }
+.test-name  { font-weight:700; font-size:.84rem; color:var(--dark); }
+.test-role  { font-size:.73rem; color:var(--muted); }
+.test-stars { color:#F59E0B; font-size:.78rem; margin-top:2px; }
+
+/* ============================================================
+   FAQ
+============================================================ */
+.faq { padding:80px 0; background:var(--bg2); }
+.faq-list { margin-top:48px; display:flex; flex-direction:column; gap:11px; max-width:800px; margin-left:auto; margin-right:auto; }
+.faq-item { background:white; border:1px solid var(--border); border-radius:var(--r); overflow:hidden; transition:.3s; box-shadow:var(--shadow-sm); }
+.faq-q { display:flex; justify-content:space-between; align-items:center; padding:18px 22px; cursor:pointer; font-weight:700; font-size:.93rem; color:var(--dark); user-select:none; transition:.2s; }
+.faq-q:hover { color:var(--cyan); }
+.faq-q i { transition:transform .3s; color:var(--muted); font-size:.82rem; flex-shrink:0; }
+.faq-item.open .faq-q i { transform:rotate(45deg); color:var(--cyan); }
+.faq-a { display:none; padding:0 22px 18px; font-size:.87rem; color:var(--muted); line-height:1.75; }
+.faq-item.open .faq-a { display:block; }
+.faq-item.open { border-color:var(--border-c); }
+
+/* ============================================================
+   OVERLAY COMPRA
+============================================================ */
+#buy-overlay {
+  display:none; position:fixed; inset:0; z-index:9999;
+  background:rgba(11,26,46,.88); backdrop-filter:blur(20px);
+  flex-direction:column; align-items:center; justify-content:center;
+  animation:ovIn .4s ease-out;
+}
+#buy-overlay.active { display:flex; }
+@keyframes ovIn{from{opacity:0}to{opacity:1}}
+.ov-card {
+  background:white; border:1px solid var(--border-c); border-radius:var(--r2);
+  padding:50px 44px; text-align:center; max-width:420px; width:90%;
+  position:relative; overflow:hidden; box-shadow:0 30px 80px rgba(11,26,46,.25);
+}
+.ov-card::before { content:''; position:absolute; top:-70px; left:50%; transform:translateX(-50%); width:320px; height:220px; background:radial-gradient(circle,rgba(10,143,191,.06) 0%,transparent 70%); pointer-events:none; }
+.ov-icon { width:78px; height:78px; border-radius:50%; margin:0 auto 22px; background:var(--cyan-pale); border:2px solid var(--border-c); display:flex; align-items:center; justify-content:center; font-size:1.8rem; color:var(--cyan); animation:iconSp 2s ease-in-out infinite; box-shadow:0 0 20px rgba(10,143,191,.18); }
+@keyframes iconSp{0%,100%{transform:scale(1) rotate(0deg);}50%{transform:scale(1.06) rotate(9deg);}}
+.ov-title { font-family:'Rajdhani',sans-serif; font-size:1.4rem; font-weight:700; margin-bottom:8px; color:var(--dark); }
+.ov-text  { color:var(--muted); font-size:.88rem; margin-bottom:28px; line-height:1.65; }
+.ov-prog  { background:var(--bg3); border-radius:99px; height:4px; overflow:hidden; margin-bottom:8px; }
+.ov-bar   { height:100%; border-radius:99px; background:linear-gradient(90deg,var(--cyan),var(--orange)); width:0%; transition:width 1.4s ease-out; }
+.ov-step  { font-family:'Space Mono',monospace; font-size:.66rem; color:var(--muted); letter-spacing:1px; }
+.ov-ptcl  { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.o-pt     { position:absolute; width:3px; height:3px; background:var(--cyan); border-radius:50%; opacity:0; animation:oP 2s ease-out infinite; }
+@keyframes oP{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(0) translateY(-40px)}}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+footer { padding:48px 0 30px; border-top:1px solid var(--border); background:var(--dark); }
+.foot-inner { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+.foot-brand { font-family:'Rajdhani',sans-serif; font-size:1.25rem; font-weight:700; letter-spacing:2px; color:white; }
+.foot-brand span { color:var(--cyan-lt); }
+.foot-sub   { font-size:.73rem; color:rgba(255,255,255,.33); margin-top:3px; }
+.foot-copy  { font-size:.73rem; color:rgba(255,255,255,.33); }
+
+/* WA flotante */
+.wa-btn {
+  position:fixed; bottom:22px; right:22px; z-index:990;
+  width:54px; height:54px; border-radius:50%;
+  background:#25D366; color:white; font-size:1.55rem;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 6px 22px rgba(37,211,102,.42); text-decoration:none;
+  transition:.3s; animation:waB 3s ease-in-out infinite;
+}
+.wa-btn:hover { transform:scale(1.1); }
+@keyframes waB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* Reveal scroll */
+.reveal { opacity:0; transform:translateY(22px); transition:opacity .6s ease, transform .6s ease; }
+.reveal.vis { opacity:1; transform:translateY(0); }
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media(max-width:1100px){
+  .hero-grid { grid-template-columns:1fr; gap:40px; }
+  .hero-right { display:flex; justify-content:center; }
+  .video-stage { max-height:400px; width:240px; }
+  .video-badges { max-width:240px; }
+  .stats-grid { grid-template-columns:repeat(2,1fr); }
+  .includes-grid,.pricing-grid,.test-grid { grid-template-columns:1fr; }
+  .price-card.feat { transform:none; }
+  .acad-grid { grid-template-columns:repeat(2,1fr); }
+  .cta-inner { grid-template-columns:1fr; }
+}
+@media(max-width:768px){
+  .wrap { padding:0 16px; }
+  .sec-title { font-size:1.85rem; }
+  .stats-grid { grid-template-columns:1fr 1fr; }
+  .comp-table { min-width:500px; font-size:.82rem; }
+  .acad-grid { grid-template-columns:1fr 1fr; }
+  .nav-links { display:none; }
+  .exp-band { flex-direction:column; text-align:center; padding:28px 22px; }
+}
+@media(max-width:480px){
+  .acad-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="bim-canvas"></canvas>
+
+<!-- OVERLAY COMPRA -->
+<div id="buy-overlay">
+  <div class="ov-card">
+    <div class="ov-ptcl" id="ov-particles"></div>
+    <div class="ov-icon"><i class="fa-solid fa-cube"></i></div>
+    <div class="ov-title">Conectando con asesor…</div>
+    <div class="ov-text">Preparando tu acceso inmediato. Un momento por favor.</div>
+    <div class="ov-prog"><div class="ov-bar" id="ov-bar"></div></div>
+    <div class="ov-step" id="ov-step">INICIANDO CONEXIÓN…</div>
+  </div>
+</div>
+
+<!-- ═══════════════════ NAVBAR ═══════════════════ -->
+<nav id="navbar">
+  <div class="wrap nav-inner">
+    <div class="nav-logo">
+      <img src="https://p16-common-sign.tiktokcdn.com/tos-maliva-avt-0068/7d5706293b471c36838d305c33c6c261~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=14579&refresh_token=d1c07340&x-expires=1778972400&x-signature=s290WdRDYV8YBKVMj1aCtP8Ypp8%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=81f88b70&idc=my" alt="TAREAS AΩ" onerror="this.style.display='none'">
+      <div>
+        <div class="nav-brand">TAREAS <span>AΩ</span></div>
+        <div class="nav-sub">BIM · INGENIERÍA · ACADEMIA</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#incluye">Productos BIM</a>
+      <a href="#academico">Servicios Académicos</a>
+      <a href="#tienda">Precios</a>
+    </div>
+    <button class="btn-nav buy-trigger" data-pack="Pack BIM Supremo"
+      data-wa="Hola! 👋 Vengo de la página web de TAREAS AΩ y estoy interesado en el *Pack BIM Supremo (S/49.90)*. ¿Cómo puedo adquirirlo?">
+      <i class="fa-solid fa-bolt"></i>&nbsp; COMPRAR AHORA
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<header class="hero">
+  <div class="deco deco-1"></div>
+  <div class="deco deco-2"></div>
+  <div class="deco deco-3"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+
+      <!-- Izquierda: texto -->
+      <div class="hero-left">
+        <div class="exp-badge">
+          <div class="exp-num">5+</div>
+          <div class="exp-text">
+            <strong>Años de experiencia</strong>
+            BIM e Ingeniería Profesional
+          </div>
+        </div>
+        <div class="hero-eyebrow">
+          <div class="pill"><i class="fa-solid fa-microchip"></i> PLATAFORMA BIM PROFESIONAL 2026</div>
+        </div>
+        <h1 class="hero-h1">
+          <span class="l1">MODELA MÁS.</span>
+          <span class="l2">ENTREGA ANTES.</span>
+          <span class="l3">COBRA MEJOR.</span>
+        </h1>
+        <p class="hero-desc">Plantillas BIM paramétricas con estándares reales para Revit, Civil 3D y más. Sin horas de setup. Sin errores. Solo resultados profesionales.</p>
+        <div class="hero-ctas">
+          <button class="btn-primary buy-trigger" data-pack="Pack BIM Supremo"
+            data-wa="Hola! 👋 Vengo de la página web de TAREAS AΩ y estoy interesado en el *Pack BIM Supremo (S/49.90)*. ¿Cómo puedo adquirirlo?">
+            <i class="fa-solid fa-rocket"></i> OBTENER EL PACK — S/49.90
+          </button>
+          <button class="btn-secondary" onclick="document.getElementById('tienda').scrollIntoView({behavior:'smooth'})">
+            <i class="fa-solid fa-eye"></i> VER TODO
+          </button>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <span class="trust-text">+1,000 ingenieros satisfechos &bull; Entrega inmediata por WhatsApp</span>
+        </div>
+      </div>
+
+      <!-- Derecha: VIDEO + BADGES ABAJO -->
+      <div class="hero-right">
+        <div class="video-col">
+
+          <!--
+            CHROMA KEY TÉCNICA DEFINITIVA:
+            1. SVG feColorMatrix filter oculta el verde → aplica opacidad cero a píxeles verdes
+            2. clip-path recorta los bordes donde el verde es más visible
+            3. Gradientes blancos en bordes superior/inferior para integrar con la página
+            NO hay ningún texto ni badge encima del video.
+          -->
+
+          <!-- Filtro SVG oculto: convierte verde en transparente -->
+          <svg style="position:absolute;width:0;height:0;overflow:hidden;" aria-hidden="true">
+            <defs>
+              <filter id="chroma-green" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+                <!-- 
+                  feColorMatrix: manipula el canal Alpha para hacer transparentes los píxeles verdes.
+                  Fórmula alpha: R - 2*G + B + 0.5  → píxeles muy verdes (R≈0,G≈1,B≈0) dan alpha≈-1.5 → 0 (transparente)
+                  Píxeles con colores normales dan alpha positivo → opacos
+                -->
+                <feColorMatrix type="matrix"
+                  values="1  0  0  0  0
+                          0  1  0  0  0
+                          0  0  1  0  0
+                          1  -2  1  0  0.35"/>
+                <!-- Suaviza los bordes del key para evitar halos -->
+                <feGaussianBlur in="result" stdDeviation="0.5" result="blur"/>
+                <feComposite in="SourceGraphic" in2="blur" operator="in"/>
+              </filter>
+            </defs>
+          </svg>
+
+          <div class="video-stage">
+            <iframe
+              src="https://player.vimeo.com/video/1192472033?background=1&autoplay=1&loop=1&muted=1&autopause=0&quality=720p"
+              allow="autoplay; fullscreen; picture-in-picture"
+              title="Asesor BIM TAREAS AΩ">
+            </iframe>
+            <!-- Capa blanca superior e inferior para integrar con fondo blanco -->
+            <div class="chroma-mask"></div>
+          </div>
+
+          <!-- BADGES: debajo del video, sin tapar al ingeniero -->
+          <div class="video-badges">
+            <div class="v-badge">
+              <div class="v-dot dot-g"></div>
+              <div class="v-badge-info">
+                <div class="v-badge-lbl">Estado</div>
+                <div class="v-badge-val">Asesor en línea ahora</div>
+              </div>
+              <i class="fa-solid fa-headset v-badge-ico" style="color:var(--green);"></i>
+            </div>
+            <div class="v-badge">
+              <div class="v-dot dot-o"></div>
+              <div class="v-badge-info">
+                <div class="v-badge-lbl">Proyectos entregados</div>
+                <div class="v-badge-val">+500 proyectos</div>
+              </div>
+              <i class="fa-solid fa-trophy v-badge-ico" style="color:var(--orange);"></i>
+            </div>
+            <div class="v-badge">
+              <div class="v-dot dot-c"></div>
+              <div class="v-badge-info">
+                <div class="v-badge-lbl">Precisión garantizada</div>
+                <div class="v-badge-val">LOD 300–400</div>
+              </div>
+              <i class="fa-solid fa-shield-halved v-badge-ico" style="color:var(--cyan);"></i>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <!-- fin hero right -->
+
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════ TICKER ═══════════════════ -->
+<div class="logos-strip">
+  <div class="ticker-track">
+    <span class="ticker-item"><i class="fa-solid fa-cube" style="color:#0696D7"></i>REVIT</span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item"><i class="fa-solid fa-road" style="color:#0088C7"></i>CIVIL 3D</span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item"><i class="fa-solid fa-compass-drafting" style="color:#CC2020"></i>AUTOCAD</span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item"><i class="fa-solid fa-circle-nodes" style="color:#7B6FBB"></i>DYNAMO</span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item"><i class="fa-solid fa-file-excel" style="color:#107C41"></i>EXCEL</span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item"><i class="fa-solid fa-chart-bar" style="color:#C8A200"></i>POWER BI</span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item"><i class="fa-solid fa-link" style="color:#2E88CC"></i>NAVISWORKS</span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item"><i class="fa-solid fa-calendar-check" style="color:#1E7A40"></i>MS PROJECT</span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item"><i class="fa-solid fa-calculator" style="color:#1A6AAA"></i>S10 PRESUPUESTOS</span>
+    <span class="ticker-sep">·</span>
+    <!-- duplicado loop -->
+    <span class="ticker-item"><i class="fa-solid fa-cube" style="color:#0696D7"></i>REVIT</span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item"><i class="fa-solid fa-road" style="color:#0088C7"></i>CIVIL 3D</span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item"><i class="fa-solid fa-compass-drafting" style="color:#CC2020"></i>AUTOCAD</span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item"><i class="fa-solid fa-circle-nodes" style="color:#7B6FBB"></i>DYNAMO</span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item"><i class="fa-solid fa-file-excel" style="color:#107C41"></i>EXCEL</span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item"><i class="fa-solid fa-chart-bar" style="color:#C8A200"></i>POWER BI</span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item"><i class="fa-solid fa-link" style="color:#2E88CC"></i>NAVISWORKS</span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item"><i class="fa-solid fa-calendar-check" style="color:#1E7A40"></i>MS PROJECT</span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item"><i class="fa-solid fa-calculator" style="color:#1A6AAA"></i>S10 PRESUPUESTOS</span>
+    <span class="ticker-sep">·</span>
+  </div>
+</div>
+
+<!-- ═══════════════════ STATS ═══════════════════ -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat-card reveal">
+        <span class="stat-num counter" data-target="85" data-suffix="%">0%</span>
+        <div class="stat-label">Ahorro de tiempo promedio</div>
+      </div>
+      <div class="stat-card reveal">
+        <span class="stat-num org counter" data-target="500" data-prefix="+">0</span>
+        <div class="stat-label">Proyectos modelados</div>
+      </div>
+      <div class="stat-card reveal">
+        <span class="stat-num grn counter" data-target="100" data-suffix="%">0%</span>
+        <div class="stat-label">Precisión de metrados</div>
+      </div>
+      <div class="stat-card reveal">
+        <span class="stat-num counter" data-target="1000" data-prefix="+">0</span>
+        <div class="stat-label">Ingenieros capacitados</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ QUÉ INCLUYE ═══════════════════ -->
+<section class="includes" id="incluye">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="pill"><i class="fa-solid fa-box-open"></i> CONTENIDO DEL PACK</div>
+      <h2 class="sec-title" style="margin-top:14px;">Todo lo que necesitas<br><span style="color:var(--cyan)">en un solo pack</span></h2>
+      <p class="sec-sub" style="margin-top:12px;">Herramientas configuradas y listas para proyectos reales desde el primer día.</p>
+    </div>
+    <div class="includes-grid">
+      <div class="inc-card reveal" style="--ic-bg:rgba(6,150,215,.09);--ic-clr:#0696D7;">
+        <div class="inc-icon"><i class="fa-solid fa-cube"></i></div>
+        <h3>Plantilla Revit Pro</h3>
+        <p>Metrados automáticos, familias paramétricas precargadas, vistas listas para ploteo. Arq + Est + MEP.</p>
+      </div>
+      <div class="inc-card reveal" style="--ic-bg:rgba(0,136,199,.09);--ic-clr:#0088C7;">
+        <div class="inc-icon"><i class="fa-solid fa-road"></i></div>
+        <h3>Plantilla Civil 3D</h3>
+        <p>Estilos de bandas, perfiles y secciones bajo estándar MTC. Subassembly incluido para proyectos viales.</p>
+      </div>
+      <div class="inc-card reveal" style="--ic-bg:rgba(123,111,187,.1);--ic-clr:#7B6FBB;">
+        <div class="inc-icon"><i class="fa-solid fa-circle-nodes"></i></div>
+        <h3>Scripts Dynamo BIM</h3>
+        <p>Automatiza losas, tarrajeo, encofrado y zócalos. Genera en minutos lo que toma horas manualmente.</p>
+      </div>
+      <div class="inc-card reveal" style="--ic-bg:rgba(16,124,65,.09);--ic-clr:#107C41;">
+        <div class="inc-icon"><i class="fa-solid fa-file-excel"></i></div>
+        <h3>+100 Excels de Ingeniería</h3>
+        <p>Plantillas automatizadas de concreto, pavimentos, hidráulica, cálculos estructurales y metrados.</p>
+      </div>
+      <div class="inc-card reveal" style="--ic-bg:rgba(217,81,24,.09);--ic-clr:var(--orange);">
+        <div class="inc-icon"><i class="fa-solid fa-file-contract"></i></div>
+        <h3>Expedientes Reales</h3>
+        <p>Proyectos reales construidos: arquitectura, estructura e instalaciones. Aprende de la práctica.</p>
+      </div>
+      <div class="inc-card reveal" style="--ic-bg:rgba(15,155,106,.09);--ic-clr:var(--green);">
+        <div class="inc-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <h3>Cursos S10, Navis, Power BI</h3>
+        <p>Material completo para dominar las herramientas más demandadas del mercado BIM.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SERVICIOS ACADÉMICOS ═══════════════════ -->
+<section class="academic" id="academico">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="pill orange"><i class="fa-solid fa-graduation-cap"></i> SERVICIOS ACADÉMICOS</div>
+      <h2 class="sec-title" style="margin-top:14px;">¿Necesitas apoyo con tus<br><span style="color:var(--cyan)">trabajos académicos?</span></h2>
+      <p class="sec-sub" style="margin-top:12px;">Más de 5 años apoyando estudiantes de ingeniería y arquitectura. Calidad garantizada, entrega puntual.</p>
+    </div>
+    <div class="acad-grid">
+      <div class="acad-card reveal" style="--ac-glow:rgba(217,81,24,.07);">
+        <div class="acad-pill-badge">POPULAR</div>
+        <div class="acad-icon" style="background:rgba(217,81,24,.09);color:var(--orange);"><i class="fa-solid fa-pencil"></i></div>
+        <h3>Realización de Tareas</h3>
+        <p>Ejercicios y trabajos de ingeniería resueltos con metodología rigurosa y entrega puntual.</p>
+      </div>
+      <div class="acad-card reveal" style="--ac-glow:rgba(10,143,191,.06);">
+        <div class="acad-icon" style="background:var(--cyan-pale);color:var(--cyan);"><i class="fa-solid fa-file-lines"></i></div>
+        <h3>Informes Técnicos</h3>
+        <p>Informes de laboratorio o proyecto con formato profesional y sustento técnico sólido.</p>
+      </div>
+      <div class="acad-card reveal" style="--ac-glow:rgba(15,155,106,.06);">
+        <div class="acad-icon" style="background:var(--green-pale);color:var(--green);"><i class="fa-solid fa-feather-pointed"></i></div>
+        <h3>Ensayos Académicos</h3>
+        <p>Redacción con estructura APA, Icontec o Vancouver según el requerimiento del curso.</p>
+      </div>
+      <div class="acad-card reveal" style="--ac-glow:rgba(200,162,0,.06);">
+        <div class="acad-icon" style="background:rgba(200,162,0,.09);color:#A88000;"><i class="fa-solid fa-image"></i></div>
+        <h3>Infografías</h3>
+        <p>Diseño visual atractivo para presentar datos y procesos de ingeniería de forma clara.</p>
+      </div>
+      <div class="acad-card reveal" style="--ac-glow:rgba(123,111,187,.07);">
+        <div class="acad-pill-badge" style="color:#7B6FBB;background:rgba(123,111,187,.09);border-color:rgba(123,111,187,.18);">NUEVO</div>
+        <div class="acad-icon" style="background:rgba(123,111,187,.09);color:#7B6FBB;"><i class="fa-solid fa-display"></i></div>
+        <h3>Diapositivas & PPT</h3>
+        <p>Presentaciones profesionales con diseño impactante y estructura de exposición clara.</p>
+      </div>
+      <div class="acad-card reveal" style="--ac-glow:rgba(10,143,191,.05);">
+        <div class="acad-icon" style="background:var(--cyan-pale);color:var(--cyan);"><i class="fa-solid fa-align-left"></i></div>
+        <h3>Resúmenes</h3>
+        <p>Síntesis claras de textos o artículos con puntos clave y estructura ordenada.</p>
+      </div>
+      <div class="acad-card reveal" style="--ac-glow:rgba(217,81,24,.06);">
+        <div class="acad-icon" style="background:rgba(217,81,24,.09);color:var(--orange);"><i class="fa-solid fa-book-open"></i></div>
+        <h3>Monografías</h3>
+        <p>Trabajos de investigación con introducción, desarrollo, conclusiones y bibliografía normada.</p>
+      </div>
+      <div class="acad-card reveal" style="border:2px solid var(--border-c);--ac-glow:rgba(10,143,191,.07);">
+        <div class="acad-icon" style="background:var(--cyan-pale);color:var(--cyan);"><i class="fa-brands fa-whatsapp"></i></div>
+        <h3>¿Otro servicio?</h3>
+        <p>Cuéntanos lo que necesitas. Atención personalizada 24/7 por WhatsApp.</p>
+        <button class="acad-cta-btn buy-trigger" data-pack="Consulta académica"
+          data-wa="Hola! 👋 Vengo de la página web de TAREAS AΩ y necesito ayuda con un trabajo académico. ¿Pueden apoyarme?">
+          <i class="fa-brands fa-whatsapp"></i> CONSULTAR AHORA
+        </button>
+      </div>
+    </div>
+
+    <!-- Banda de experiencia -->
+    <div class="exp-band reveal">
+      <div class="exp-band-num">5+</div>
+      <div class="exp-band-text">
+        <h3>Años de experiencia profesional</h3>
+        <p>Desde el 2019 apoyando estudiantes, tesistas e ingenieros en todo el Perú. Más de 1,000 entregas exitosas con satisfacción garantizada.</p>
+      </div>
+      <div class="exp-pills">
+        <div class="exp-pill"><i class="fa-solid fa-check-circle"></i> Entrega puntual</div>
+        <div class="exp-pill"><i class="fa-solid fa-shield-halved"></i> Calidad garantizada</div>
+        <div class="exp-pill"><i class="fa-solid fa-headset"></i> Soporte 24/7</div>
+        <div class="exp-pill"><i class="fa-solid fa-star"></i> +1,000 clientes</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ PRECIOS ═══════════════════ -->
+<section class="pricing" id="tienda">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="pill orange"><i class="fa-solid fa-tag"></i> PRECIOS Y PACKS</div>
+      <h2 class="sec-title" style="margin-top:14px;">Elige tu nivel.<br><span style="color:var(--orange)">Empieza hoy.</span></h2>
+      <p class="sec-sub" style="margin-top:12px;">Acceso inmediato tras el pago. Entrega por WhatsApp en menos de 5 minutos.</p>
+    </div>
+
+    <!-- PACK SUPREMO: banner destacado -->
+    <div style="margin-top:48px;margin-bottom:10px;">
+      <div style="font-family:'Rajdhani',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:16px;display:flex;align-items:center;gap:12px;">
+        <span>PACK TODO EN UNO — MEJOR VALOR</span>
+        <span style="flex:1;height:1px;background:var(--border);display:block;"></span>
+      </div>
+      <div class="price-card feat reveal" style="display:grid;grid-template-columns:1fr auto;gap:36px;align-items:center;">
+        <div class="price-glow"></div>
+        <div class="price-top-badge"><i class="fa-solid fa-fire"></i> MÁS POPULAR — 63% DE DESCUENTO</div>
+        <div>
+          <div class="price-tier" style="margin-top:6px;">PACK SUPREMO</div>
+          <div class="price-name" style="font-size:1.9rem;">Pack BIM Completo</div>
+          <p style="font-size:.86rem;color:rgba(255,255,255,.5);margin-bottom:16px;max-width:500px;">Todo lo que necesitas en un solo pack: Revit, Civil 3D, Dynamo, Excels, Expedientes y Cursos.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <span style="display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:4px 12px;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.76rem;color:rgba(255,255,255,.8);"><i class="fa-solid fa-check" style="color:var(--cyan-lt);font-size:.65rem;"></i> Plantillas Revit Pro</span>
+            <span style="display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:4px 12px;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.76rem;color:rgba(255,255,255,.8);"><i class="fa-solid fa-check" style="color:var(--cyan-lt);font-size:.65rem;"></i> Plantilla Civil 3D</span>
+            <span style="display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:4px 12px;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.76rem;color:rgba(255,255,255,.8);"><i class="fa-solid fa-check" style="color:var(--cyan-lt);font-size:.65rem;"></i> Scripts Dynamo</span>
+            <span style="display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:4px 12px;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.76rem;color:rgba(255,255,255,.8);"><i class="fa-solid fa-check" style="color:var(--cyan-lt);font-size:.65rem;"></i> +100 Excels</span>
+            <span style="display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:4px 12px;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.76rem;color:rgba(255,255,255,.8);"><i class="fa-solid fa-check" style="color:var(--cyan-lt);font-size:.65rem;"></i> Expedientes + Cursos</span>
+            <span style="display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:4px 12px;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.76rem;color:rgba(255,255,255,.8);"><i class="fa-solid fa-rotate" style="color:var(--cyan-lt);font-size:.65rem;"></i> Updates de por vida</span>
+          </div>
+        </div>
+        <div style="text-align:center;flex-shrink:0;min-width:180px;">
+          <div style="font-size:.88rem;color:rgba(255,255,255,.35);text-decoration:line-through;margin-bottom:4px;">S/ 134.70</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:4rem;font-weight:700;color:var(--orange-lt);line-height:1;"><span style="font-size:1.5rem;vertical-align:top;margin-top:12px;display:inline-block;">S/</span>49.90</div>
+          <div style="display:inline-block;background:rgba(15,155,106,.15);color:#4CD9A0;border:1px solid rgba(15,155,106,.25);border-radius:99px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:1px;padding:3px 12px;margin:8px 0 14px;">AHORRAS S/ 84.80</div>
+          <button class="btn-price prim buy-trigger" data-pack="Pack BIM Supremo" data-wa="Hola! 👋 Vengo de la página web de TAREAS AΩ y estoy interesado en el *Pack BIM Supremo (S/49.90)* que incluye todo: Revit, Civil 3D, Dynamo, Excels y Cursos. ¿Cómo puedo adquirirlo?">
+            <i class="fa-solid fa-rocket"></i> LLEVAR TODO EL PACK
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCTOS INDIVIDUALES -->
+    <div style="margin-top:32px;">
+      <div style="font-family:'Rajdhani',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:16px;display:flex;align-items:center;gap:12px;">
+        <span>O ELIGE UN PRODUCTO INDIVIDUAL</span>
+        <span style="flex:1;height:1px;background:var(--border);display:block;"></span>
+      </div>
+      <div class="pricing-grid">
+
+        <!-- 1. Expedientes + Cursos -->
+        <div class="price-card reveal" style="position:relative;">
+          <div class="disc-badge">-33%</div>
+          <div style="width:40px;height:40px;border-radius:10px;background:rgba(15,155,106,.1);display:flex;align-items:center;justify-content:center;color:var(--green);font-size:1.1rem;margin-bottom:14px;">
+            <i class="fa-solid fa-folder-open"></i>
+          </div>
+          <div class="price-tier">STARTER</div>
+          <div class="price-name">Expedientes + Cursos</div>
+          <p style="font-size:.82rem;color:var(--muted);line-height:1.6;margin-bottom:18px;">Megapack S10, Power BI, Project, Navisworks. Aprende con expedientes reales construidos.</p>
+          <div class="price-amt">
+            <div class="price-old">S/ 14.90</div>
+            <div class="price-new"><sup>S/</sup>9.90</div>
+          </div>
+          <button class="btn-price sec buy-trigger" data-pack="Pack Starter"
+            data-wa="Hola! 👋 Vengo de la página web de TAREAS AΩ y estoy interesado en el pack de *Expedientes + Cursos (S/9.90)*. ¿Cómo puedo adquirirlo?">
+            <i class="fa-solid fa-cart-shopping"></i> COMPRAR AHORA
+          </button>
+        </div>
+
+        <!-- 2. Plantilla Revit Pro -->
+        <div class="price-card reveal" style="position:relative;">
+          <div class="disc-badge">-44%</div>
+          <div style="width:40px;height:40px;border-radius:10px;background:rgba(6,150,215,.1);display:flex;align-items:center;justify-content:center;color:#0696D7;font-size:1.1rem;margin-bottom:14px;">
+            <i class="fa-solid fa-cube"></i>
+          </div>
+          <div class="price-tier">ESPECIALISTA</div>
+          <div class="price-name">Plantilla Revit Pro</div>
+          <p style="font-size:.82rem;color:var(--muted);line-height:1.6;margin-bottom:18px;">Metrados automáticos y familias paramétricas cargadas. Vista configurada para ploteo de planos.</p>
+          <div class="price-amt">
+            <div class="price-old">S/ 45.00</div>
+            <div class="price-new"><sup>S/</sup>24.90</div>
+          </div>
+          <button class="btn-price sec buy-trigger" data-pack="Plantilla Revit Pro"
+            data-wa="Hola! 👋 Vengo de la página web de TAREAS AΩ y estoy interesado en la *Plantilla Revit Pro (S/24.90)*. ¿Cómo puedo adquirirla?">
+            <i class="fa-solid fa-cube"></i> COMPRAR AHORA
+          </button>
+        </div>
+
+        <!-- 3. Plantilla Civil 3D -->
+        <div class="price-card reveal" style="position:relative;">
+          <div class="disc-badge">-40%</div>
+          <div style="width:40px;height:40px;border-radius:10px;background:rgba(0,136,199,.1);display:flex;align-items:center;justify-content:center;color:#0088C7;font-size:1.1rem;margin-bottom:14px;">
+            <i class="fa-solid fa-road"></i>
+          </div>
+          <div class="price-tier">VIAL</div>
+          <div class="price-name">Plantilla Civil 3D</div>
+          <p style="font-size:.82rem;color:var(--muted);line-height:1.6;margin-bottom:18px;">Estilos de bandas y secciones normalizados bajo MTC. Acelera tu producción vial topográfica.</p>
+          <div class="price-amt">
+            <div class="price-old">S/ 50.00</div>
+            <div class="price-new"><sup>S/</sup>29.90</div>
+          </div>
+          <button class="btn-price sec buy-trigger" data-pack="Plantilla Civil 3D"
+            data-wa="Hola! 👋 Vengo de la página web de TAREAS AΩ y estoy interesado en la *Plantilla Civil 3D (S/29.90)*. ¿Cómo puedo adquirirla?">
+            <i class="fa-solid fa-road"></i> COMPRAR AHORA
+          </button>
+        </div>
+
+        <!-- 4. Scripts Dynamo BIM -->
+        <div class="price-card reveal" style="position:relative;">
+          <div class="disc-badge">-40%</div>
+          <div style="width:40px;height:40px;border-radius:10px;background:rgba(123,111,187,.1);display:flex;align-items:center;justify-content:center;color:#7B6FBB;font-size:1.1rem;margin-bottom:14px;">
+            <i class="fa-solid fa-circle-nodes"></i>
+          </div>
+          <div class="price-tier">AUTOMATIZACIÓN</div>
+          <div class="price-name">Scripts Dynamo BIM</div>
+          <p style="font-size:.82rem;color:var(--muted);line-height:1.6;margin-bottom:18px;">Automatiza el modelado de losas, tarrajeo, encofrado, zócalos y pisos al instante. Ahorra días de clics.</p>
+          <div class="price-amt">
+            <div class="price-old">S/ 25.00</div>
+            <div class="price-new"><sup>S/</sup>14.90</div>
+          </div>
+          <button class="btn-price sec buy-trigger" data-pack="Scripts Dynamo BIM"
+            data-wa="Hola! 👋 Vengo de la página web de TAREAS AΩ y estoy interesado en los *Scripts Dynamo BIM (S/14.90)*. ¿Cómo puedo adquirirlos?">
+            <i class="fa-solid fa-circle-nodes"></i> COMPRAR AHORA
+          </button>
+        </div>
+
+        <!-- 5. Megapack Excel Ing. -->
+        <div class="price-card reveal" style="position:relative;">
+          <div class="disc-badge">-50%</div>
+          <div style="width:40px;height:40px;border-radius:10px;background:rgba(16,124,65,.1);display:flex;align-items:center;justify-content:center;color:#107C41;font-size:1.1rem;margin-bottom:14px;">
+            <i class="fa-solid fa-file-excel"></i>
+          </div>
+          <div class="price-tier">CÁLCULO</div>
+          <div class="price-name">Megapack Excel Ing.</div>
+          <p style="font-size:.82rem;color:var(--muted);line-height:1.6;margin-bottom:18px;">Más de 100 plantillas automatizadas: Concreto armado, pavimentos, hidráulica, metrados y más.</p>
+          <div class="price-amt">
+            <div class="price-old">S/ 19.90</div>
+            <div class="price-new"><sup>S/</sup>9.90</div>
+          </div>
+          <button class="btn-price sec buy-trigger" data-pack="Megapack Excel Ing."
+            data-wa="Hola! 👋 Vengo de la página web de TAREAS AΩ y estoy interesado en el *Megapack Excel de Ingeniería (S/9.90)*. ¿Cómo puedo adquirirlo?">
+            <i class="fa-solid fa-file-excel"></i> COMPRAR AHORA
+          </button>
+        </div>
+
+        <!-- 6. Consulta personalizada -->
+        <div class="price-card reveal" style="position:relative;border:2px dashed var(--border-c);background:var(--cyan-pale);">
+          <div style="width:40px;height:40px;border-radius:10px;background:var(--cyan-pale);display:flex;align-items:center;justify-content:center;color:var(--cyan);font-size:1.1rem;margin-bottom:14px;">
+            <i class="fa-brands fa-whatsapp"></i>
+          </div>
+          <div class="price-tier" style="color:var(--cyan);">PERSONALIZADO</div>
+          <div class="price-name" style="color:var(--dark);">¿Necesitas algo específico?</div>
+          <p style="font-size:.82rem;color:var(--muted);line-height:1.6;margin-bottom:18px;">Cuéntanos qué proyecto tienes y armamos el pack ideal para ti. Respuesta en minutos.</p>
+          <div style="margin-bottom:20px;"></div>
+          <button class="btn-price sec buy-trigger" data-pack="Consulta personalizada"
+            data-wa="Hola! 👋 Vengo de la página web de TAREAS AΩ y tengo una consulta personalizada. Me gustaría que me asesoren sobre qué pack se ajusta mejor a mis necesidades.">
+            <i class="fa-brands fa-whatsapp"></i> CONSULTAR GRATIS
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ TABLA COMPARATIVA ═══════════════════ -->
+<section class="comparison">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="pill"><i class="fa-solid fa-table"></i> COMPARATIVA</div>
+      <h2 class="sec-title" style="margin-top:14px;">¿Qué incluye <span style="color:var(--cyan)">cada pack?</span></h2>
+    </div>
+    <div class="comp-wrap">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th style="text-align:left;width:42%">Característica</th>
+            <th>STARTER<br><span class="th-price">S/9.90</span></th>
+            <th class="col-feat th-feat">SUPREMO ★<br><span class="th-price" style="color:var(--muted)">S/49.90</span></th>
+            <th>REVIT PRO<br><span class="th-price">S/24.90</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Plantilla Revit (Arq/Est/MEP)</td><td><span class="comp-cross">—</span></td><td class="col-feat"><i class="fa-solid fa-check comp-check"></i></td><td><i class="fa-solid fa-check comp-check"></i></td></tr>
+          <tr class="comp-highlight"><td>Plantilla Civil 3D + Subassembly</td><td><span class="comp-cross">—</span></td><td class="col-feat"><i class="fa-solid fa-check comp-check"></i></td><td><span class="comp-cross">—</span></td></tr>
+          <tr><td>Scripts Dynamo BIM</td><td><span class="comp-cross">—</span></td><td class="col-feat"><i class="fa-solid fa-check comp-check"></i></td><td><span class="comp-cross">—</span></td></tr>
+          <tr class="comp-highlight"><td>+100 Excels de Ingeniería</td><td><span class="comp-cross">—</span></td><td class="col-feat"><i class="fa-solid fa-check comp-check"></i></td><td><span class="comp-cross">—</span></td></tr>
+          <tr><td>Expedientes reales de obra</td><td><i class="fa-solid fa-check comp-check"></i></td><td class="col-feat"><i class="fa-solid fa-check comp-check"></i></td><td><span class="comp-cross">—</span></td></tr>
+          <tr class="comp-highlight"><td>Cursos S10 / Power BI / Navis</td><td><i class="fa-solid fa-check comp-check"></i></td><td class="col-feat"><i class="fa-solid fa-check comp-check"></i></td><td><span class="comp-cross">—</span></td></tr>
+          <tr><td>Soporte WhatsApp</td><td><i class="fa-solid fa-check comp-check"></i></td><td class="col-feat"><i class="fa-solid fa-check comp-check"></i></td><td><i class="fa-solid fa-check comp-check"></i></td></tr>
+          <tr class="comp-highlight"><td>Actualizaciones incluidas</td><td><span class="comp-cross">—</span></td><td class="col-feat"><i class="fa-solid fa-check comp-check"></i></td><td><span class="comp-cross">—</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ CTA CON PERSONAJE ═══════════════════ -->
+<section class="cta-sec">
+  <div class="wrap">
+    <div class="cta-inner">
+      <!-- Personaje SVG animado -->
+      <div>
+        <div class="char-box">
+          <div class="char-bubble">
+            <p>¡El pack te espera! Consíguelo <span>ahora →</span></p>
+            <div class="bubble-tail"></div>
+          </div>
+          <!-- Ingeniero con casco SVG -->
+          <svg class="char-svg-el" viewBox="0 0 200 330" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Piernas -->
+            <rect x="70" y="248" width="27" height="62" rx="11" fill="#162440"/>
+            <rect x="103" y="248" width="27" height="62" rx="11" fill="#162440"/>
+            <!-- Zapatos -->
+            <ellipse cx="84" cy="310" rx="21" ry="8" fill="#0B1A2E"/>
+            <ellipse cx="116" cy="310" rx="21" ry="8" fill="#0B1A2E"/>
+            <!-- Cuerpo: saco -->
+            <rect x="57" y="152" width="86" height="102" rx="18" fill="#1C3560"/>
+            <!-- Camisa blanca -->
+            <rect x="76" y="157" width="48" height="80" rx="10" fill="#EDF3FC"/>
+            <!-- Corbata naranja -->
+            <polygon points="100,160 108,173 100,216 92,173" fill="#D95118"/>
+            <!-- Solapas -->
+            <polygon points="76,157 57,152 68,196" fill="#24406A"/>
+            <polygon points="124,157 143,152 132,196" fill="#24406A"/>
+            <!-- Badge BIM -->
+            <rect x="112" y="171" width="24" height="15" rx="5" fill="#0A8FBF" opacity=".95"/>
+            <text x="124" y="181.5" text-anchor="middle" font-family="Rajdhani,sans-serif" font-weight="700" font-size="7.5" fill="white">BIM</text>
+            <!-- Bolsillo con plumas -->
+            <rect x="63" y="188" width="16" height="2" rx="1" fill="#284880"/>
+            <rect x="64" y="185" width="2" height="8" rx="1" fill="#0A8FBF"/>
+            <rect x="68" y="184" width="2" height="9" rx="1" fill="#D95118"/>
+            <!-- Cuello -->
+            <rect x="88" y="132" width="24" height="26" rx="9" fill="#FDDCB0"/>
+            <!-- Cabeza -->
+            <ellipse cx="100" cy="110" rx="37" ry="40" fill="#FDDCB0"/>
+            <!-- Orejas -->
+            <ellipse cx="63" cy="112" rx="8" ry="10" fill="#FDDCB0"/>
+            <ellipse cx="137" cy="112" rx="8" ry="10" fill="#FDDCB0"/>
+            <!-- Ojos blancos -->
+            <ellipse cx="87" cy="108" rx="8.5" ry="9.5" fill="white"/>
+            <ellipse cx="113" cy="108" rx="8.5" ry="9.5" fill="white"/>
+            <!-- Iris -->
+            <circle cx="88" cy="109" r="5.5" fill="#162440"/>
+            <circle cx="114" cy="109" r="5.5" fill="#162440"/>
+            <!-- Brillo pupila -->
+            <circle cx="89.5" cy="107.5" r="2" fill="white"/>
+            <circle cx="115.5" cy="107.5" r="2" fill="white"/>
+            <!-- Cejas -->
+            <path d="M79 98 Q87 94 95 98" stroke="#8B5E30" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path d="M105 98 Q113 94 121 98" stroke="#8B5E30" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <!-- Sonrisa -->
+            <path d="M87 122 Q100 133 113 122" stroke="#C07030" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <!-- Mejillas -->
+            <ellipse cx="76" cy="119" rx="9" ry="5.5" fill="#FFB0A0" opacity=".35"/>
+            <ellipse cx="124" cy="119" rx="9" ry="5.5" fill="#FFB0A0" opacity=".35"/>
+            <!-- Casco: ala -->
+            <ellipse cx="100" cy="77" rx="44" ry="13" fill="#D95118"/>
+            <!-- Casco: domo -->
+            <path d="M56 77 Q58 50 100 47 Q142 50 144 77Z" fill="#D95118"/>
+            <!-- Casco: brillo -->
+            <path d="M70 63 Q90 56 118 60" stroke="rgba(255,255,255,.22)" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <!-- Casco: logo -->
+            <text x="100" y="68" text-anchor="middle" font-family="Rajdhani,sans-serif" font-weight="700" font-size="12.5" fill="white">AΩ</text>
+            <!-- Casco: banda inferior -->
+            <rect x="58" y="73" width="84" height="8" rx="4" fill="#B83E10"/>
+            <!-- Brazo izq: pulgares arriba -->
+            <path d="M57 166 Q26 150 20 129" stroke="#1C3560" stroke-width="23" stroke-linecap="round" fill="none"/>
+            <ellipse cx="19" cy="123" rx="13" ry="11" fill="#FDDCB0"/>
+            <path d="M13 123 Q17 113 26 117" stroke="#C07030" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Brazo der: señalando -->
+            <path d="M143 166 Q172 153 182 137" stroke="#1C3560" stroke-width="23" stroke-linecap="round" fill="none"/>
+            <ellipse cx="184" cy="133" rx="13" ry="11" fill="#FDDCB0"/>
+            <path d="M179 129 Q188 125 190 134" stroke="#C07030" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+          <div class="char-hint">
+            <i class="fa-solid fa-arrow-right"></i>
+            Click para obtener tu pack
+            <i class="fa-solid fa-arrow-right"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Derecha CTA -->
+      <div class="cta-right">
+        <div class="pill" style="margin-bottom:16px;"><i class="fa-solid fa-timer"></i> OFERTA LIMITADA</div>
+        <h2 class="cta-h2">Deja de perder tiempo.<br><span class="acc">Entrega como PRO.</span></h2>
+        <p class="cta-sub">Cada día configurando desde cero es tiempo que no cobras. Con el Pack BIM Supremo tienes todo listo desde el minuto uno.</p>
+        <div class="cta-price-box">
+          <div class="cta-from">PACK BIM SUPREMO</div>
+          <div class="cta-old">S/ 134.70</div>
+          <div class="cta-amt"><sup>S/</sup>49.90</div>
+          <div class="cta-save"><i class="fa-solid fa-tag"></i>&nbsp; AHORRAS S/ 84.80 — 63% OFF</div>
+        </div>
+        <button class="cta-big-btn buy-trigger" data-pack="Pack BIM Supremo"
+          data-wa="Hola! 👋 Vengo de la página web de TAREAS AΩ y estoy interesado en el *Pack BIM Supremo (S/49.90)*. ¿Cómo puedo adquirirlo?">
+          <i class="fa-solid fa-rocket"></i> OBTENER ACCESO TOTAL AHORA
+        </button>
+        <div class="cta-trust">
+          <div class="cta-trust-item"><i class="fa-solid fa-shield-halved"></i> Compra segura</div>
+          <div class="cta-trust-item"><i class="fa-solid fa-bolt"></i> Entrega inmediata</div>
+          <div class="cta-trust-item"><i class="fa-brands fa-whatsapp" style="color:#25D366;font-size:.95rem;"></i> Por WhatsApp</div>
+          <div class="cta-trust-item"><i class="fa-solid fa-rotate"></i> Updates gratis</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ TESTIMONIOS ═══════════════════ -->
+<section class="testimonials">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="pill green"><i class="fa-solid fa-comments"></i> TESTIMONIOS</div>
+      <h2 class="sec-title" style="margin-top:14px;">Lo que dicen los que <span style="color:var(--green)">ya compraron</span></h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card reveal">
+        <div class="test-quote">"</div>
+        <p class="test-text">La plantilla Revit es increíble. Las tablas de metrados salen automáticas y las vistas están listas para plotear. Me ahorró días en un proyecto multifamiliar.</p>
+        <div class="test-author">
+          <div class="test-av" style="color:var(--cyan);">CM</div>
+          <div>
+            <div class="test-name">Ing. Carlos Mendoza</div>
+            <div class="test-role">Modelador BIM Estructural</div>
+            <div class="test-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card reveal">
+        <div class="test-quote">"</div>
+        <p class="test-text">La mejor inversión del año. Los scripts Dynamo me ahorraron 2 días de clics. Generé tarrajeos de un hospital en minutos. El precio es absurdamente bajo por lo que dan.</p>
+        <div class="test-author">
+          <div class="test-av" style="color:var(--orange);">LP</div>
+          <div>
+            <div class="test-name">Arq. Luis Paredes</div>
+            <div class="test-role">Coordinador BIM — Lima</div>
+            <div class="test-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card reveal">
+        <div class="test-quote">"</div>
+        <p class="test-text">La plantilla Civil 3D me salvó la tesis. Perfiles y secciones con presentación impecable. El soporte por WhatsApp respondió en minutos. El mejor recurso BIM.</p>
+        <div class="test-author">
+          <div class="test-av" style="color:var(--green);">AV</div>
+          <div>
+            <div class="test-name">Andrea Vargas</div>
+            <div class="test-role">Tesista — Ing. Civil UNI</div>
+            <div class="test-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FAQ ═══════════════════ -->
+<section class="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="pill"><i class="fa-solid fa-circle-question"></i> PREGUNTAS FRECUENTES</div>
+      <h2 class="sec-title" style="margin-top:14px;">Resuelve tus <span style="color:var(--cyan)">dudas</span></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <div class="faq-q">¿Cómo recibo el material después del pago? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a">Al hacer click en "Comprar", serás conectado con nuestro asesor BIM por WhatsApp. Una vez confirmado el pago, recibes el link de descarga en menos de 5 minutos. Disponible 24/7.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">¿Las plantillas funcionan con mi versión de Revit/Civil 3D? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a">Compatible con Revit 2020 al 2024 y Civil 3D desde 2018. Si tienes otra versión, el asesor te ayuda con la adaptación sin costo.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">¿Puedo usarlas en proyectos comerciales? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a">Sí, en proyectos reales, comerciales, tesis o cualquier trabajo profesional. La licencia es de uso individual ilimitado.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">¿Qué métodos de pago aceptan? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a">Yape, Plin, BCP, Interbank, BBVA y transferencias bancarias. También pagos desde el exterior vía Western Union.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">¿Los servicios académicos tienen garantía? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a">Sí. Revisiones ilimitadas hasta que estés 100% satisfecho. Con más de 5 años de experiencia garantizamos calidad y puntualidad en cada entrega.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">¿Tienen soporte técnico para las plantillas? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a">Sí, soporte por WhatsApp para instalación y configuración. El Pack Supremo incluye soporte prioritario extendido con respuesta en minutos.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer>
+  <div class="wrap foot-inner">
+    <div>
+      <div class="foot-brand">TAREAS <span>AΩ</span></div>
+      <div class="foot-sub">BIM · Ingeniería · Servicios Académicos · 2026</div>
+    </div>
+    <div class="foot-copy">&copy; 2026 Tareas Alfa &amp; Omega. Todos los derechos reservados.</div>
+  </div>
+</footer>
+
+<!-- WhatsApp flotante -->
+<a href="#" class="wa-btn buy-trigger" data-pack="Consulta general"
+  data-wa="Hola! 👋 Vengo de la página web de TAREAS AΩ y quisiera más información sobre sus servicios. ¿Me pueden ayudar?"
+  aria-label="WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+/* ════════════════ JAVASCRIPT ════════════════ */
+<script>
+const WA_NUMBER = '51972091764';
+
+/* Mensajes personalizados por tipo de servicio académico */
+const WA_ACADEMIC = {
+  'Realización de Tareas':  'Hola! 👋 Vengo de la página web de TAREAS AΩ y tengo una *tarea o trabajo académico* que necesito que me ayuden a realizar. ¿Pueden apoyarme?',
+  'Informes Técnicos':      'Hola! 👋 Vengo de la página web de TAREAS AΩ y necesito ayuda para elaborar un *informe técnico*. ¿Pueden apoyarme?',
+  'Ensayos Académicos':     'Hola! 👋 Vengo de la página web de TAREAS AΩ y necesito que me ayuden con un *ensayo académico*. ¿Pueden apoyarme?',
+  'Infografías':            'Hola! 👋 Vengo de la página web de TAREAS AΩ y necesito que me diseñen una *infografía*. ¿Pueden apoyarme?',
+  'Diapositivas & PPT':     'Hola! 👋 Vengo de la página web de TAREAS AΩ y necesito que me elaboren *diapositivas o presentación PPT*. ¿Pueden apoyarme?',
+  'Resúmenes':              'Hola! 👋 Vengo de la página web de TAREAS AΩ y necesito que me hagan un *resumen* de un texto o tema. ¿Pueden apoyarme?',
+  'Monografías':            'Hola! 👋 Vengo de la página web de TAREAS AΩ y necesito ayuda para elaborar una *monografía*. ¿Pueden apoyarme?',
+};
+
+/* Mensaje por defecto si no hay data-wa ni tipo conocido */
+const WA_DEFAULT = 'Hola! 👋 Vengo de la página web de TAREAS AΩ y quisiera más información sobre sus servicios. ¿Me pueden ayudar?';
+
+function buildWaUrl(btn) {
+  /* Prioridad 1: atributo data-wa con mensaje completo */
+  if (btn.dataset.wa) return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(btn.dataset.wa)}`;
+  /* Prioridad 2: mensaje de servicio académico según nombre del card */
+  const card = btn.closest('.acad-card');
+  if (card) {
+    const h3 = card.querySelector('h3');
+    if (h3 && WA_ACADEMIC[h3.textContent.trim()]) {
+      return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_ACADEMIC[h3.textContent.trim()])}`;
+    }
+  }
+  /* Prioridad 3: mensaje genérico de consulta */
+  return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_DEFAULT)}`;
+}
+
+/* Overlay */
+const overlay = document.getElementById('buy-overlay');
+const ovBar   = document.getElementById('ov-bar');
+const ovStep  = document.getElementById('ov-step');
+const STEPS   = ['INICIANDO CONEXIÓN SEGURA…','VERIFICANDO DISPONIBILIDAD…','PREPARANDO ACCESO…','CONECTANDO CON ASESOR…'];
+
+function triggerBuy(btn) {
+  const waUrl = buildWaUrl(btn);
+  overlay.classList.add('active');
+  ovBar.style.width = '0%';
+  ovStep.textContent = STEPS[0];
+  const pc = document.getElementById('ov-particles');
+  pc.innerHTML = '';
+  for (let i = 0; i < 16; i++) {
+    const p = document.createElement('div');
+    p.className = 'o-pt';
+    p.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*2}s;animation-duration:${1.4+Math.random()}s;`;
+    pc.appendChild(p);
+  }
+  let s = 0;
+  const iv = setInterval(() => {
+    s++;
+    ovBar.style.width = (s * 100 / STEPS.length) + '%';
+    ovStep.textContent = STEPS[Math.min(s, STEPS.length - 1)];
+    if (s >= STEPS.length) {
+      clearInterval(iv);
+      setTimeout(() => { window.open(waUrl, '_blank'); overlay.classList.remove('active'); }, 300);
+    }
+  }, 420);
+}
+
+document.querySelectorAll('.buy-trigger').forEach(btn => {
+  btn.addEventListener('click', e => { e.preventDefault(); triggerBuy(btn); });
+});
+overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('active'); });
+
+/* FAQ */
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+/* Contadores */
+function animCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const pre = el.dataset.prefix || '';
+  const suf = el.dataset.suffix || '';
+  let cur = 0;
+  const step = target / 55;
+  const t = setInterval(() => {
+    cur = Math.min(cur + step, target);
+    el.textContent = pre + Math.floor(cur) + suf;
+    if (cur >= target) clearInterval(t);
+  }, 22);
+}
+const cObs = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { animCounter(e.target); cObs.unobserve(e.target); } });
+}, { threshold:.5 });
+document.querySelectorAll('.counter').forEach(el => cObs.observe(el));
+
+/* Reveal */
+const rObs = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold:.1 });
+document.querySelectorAll('.reveal').forEach(el => rObs.observe(el));
+
+/* Navbar sombra */
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').style.boxShadow =
+    window.scrollY > 50 ? '0 4px 28px rgba(11,26,46,.1)' : '0 2px 12px rgba(11,26,46,.07)';
+});
+
+/* ════════════════ CANVAS BIM — Grid técnico sutil en blanco ════════════════ */
+(function(){
+  const canvas = document.getElementById('bim-canvas');
+  const ctx    = canvas.getContext('2d');
+  let W, H, nodes = [];
+  const C1 = '10,143,191'; // cyan
+  const C2 = '217,81,24';  // orange
+
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+
+  function initNodes() {
+    nodes = [];
+    const n = Math.floor(W * H / 24000);
+    for (let i = 0; i < n; i++) {
+      nodes.push({
+        x:  Math.random() * W,  y:  Math.random() * H,
+        vx: (Math.random()-.5)*.25, vy: (Math.random()-.5)*.25,
+        r:  Math.random()*1.3+.4,
+        c:  Math.random() > .85 ? C2 : C1
+      });
+    }
+  }
+
+  let t = 0;
+  function frame() {
+    t++;
+    ctx.clearRect(0, 0, W, H);
+
+    /* Grid de líneas */
+    const sp = 72, ox = (t*.005)%sp, oy = (t*.004)%sp;
+    ctx.strokeStyle = `rgba(${C1},.035)`;
+    ctx.lineWidth = .5;
+    ctx.beginPath();
+    for (let x = -sp+ox; x < W+sp; x+=sp) { ctx.moveTo(x,0); ctx.lineTo(x,H); }
+    for (let y = -sp+oy; y < H+sp; y+=sp) { ctx.moveTo(0,y); ctx.lineTo(W,y); }
+    ctx.stroke();
+
+    /* Cruces técnicas */
+    const sp2 = 144, ox2 = (t*.005)%sp2, oy2 = (t*.004)%sp2;
+    ctx.strokeStyle = `rgba(${C1},.07)`;
+    ctx.lineWidth = .6;
+    for (let x = -sp2+ox2; x < W+sp2; x+=sp2) {
+      for (let y = -sp2+oy2; y < H+sp2; y+=sp2) {
+        const s = 4;
+        ctx.beginPath();
+        ctx.moveTo(x-s,y); ctx.lineTo(x+s,y);
+        ctx.moveTo(x,y-s); ctx.lineTo(x,y+s);
+        ctx.stroke();
+      }
+    }
+
+    /* Conexiones entre nodos */
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i+1; j < nodes.length; j++) {
+        const dx = nodes[i].x-nodes[j].x, dy = nodes[i].y-nodes[j].y;
+        const d  = Math.sqrt(dx*dx+dy*dy);
+        if (d < 115) {
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(${nodes[i].c},${(1-d/115)*.1})`;
+          ctx.lineWidth = .55;
+          ctx.moveTo(nodes[i].x,nodes[i].y);
+          ctx.lineTo(nodes[j].x,nodes[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    /* Nodos */
+    nodes.forEach(n => {
+      n.x += n.vx; n.y += n.vy;
+      if (n.x<0||n.x>W) n.vx*=-1;
+      if (n.y<0||n.y>H) n.vy*=-1;
+      ctx.beginPath();
+      ctx.arc(n.x,n.y,n.r,0,Math.PI*2);
+      ctx.fillStyle = `rgba(${n.c},.45)`;
+      ctx.fill();
+    });
+
+    requestAnimationFrame(frame);
+  }
+
+  resize(); initNodes(); frame();
+  window.addEventListener('resize', () => { resize(); initNodes(); });
+})();
+</script>
+</body>
+</html>
